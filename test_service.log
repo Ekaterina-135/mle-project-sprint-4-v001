@@ -1,0 +1,232 @@
+2026-01-15 17:53:25,063 - __main__ - INFO - ======================================================================
+2026-01-15 17:53:25,063 - __main__ - INFO - RECOMMENDATION SERVICE TESTING
+2026-01-15 17:53:25,063 - __main__ - INFO - ======================================================================
+2026-01-15 17:53:25,067 - __main__ - INFO - Service is running at http://localhost:8055
+2026-01-15 17:53:25,067 - __main__ - INFO - Service info: {'service': 'RecSys Recommendation Service', 'version': '1.0.0', 'status': 'running', 'endpoints': ['/recommendations/{user_id}', '/health', '/stats']}
+2026-01-15 17:53:25,067 - __main__ - INFO - Starting service tests...
+2026-01-15 17:53:25,067 - __main__ - INFO - Testing health endpoint...
+2026-01-15 17:53:25,069 - __main__ - INFO - Health check OK: {'status': 'healthy', 'timestamp': '2026-01-15T17:53:25.068990', 'offline_users': 2000, 'similar_items': 30, 'top_popular': 100}
+2026-01-15 17:53:27,071 - __main__ - INFO - 
+============================================================
+2026-01-15 17:53:27,072 - __main__ - INFO - RUNNING: User without recommendations
+2026-01-15 17:53:27,072 - __main__ - INFO - ============================================================
+2026-01-15 17:53:27,072 - __main__ - INFO - 
+==================================================
+2026-01-15 17:53:27,072 - __main__ - INFO - TEST 1: User without personal recommendations
+2026-01-15 17:53:27,072 - __main__ - INFO - ==================================================
+2026-01-15 17:53:27,072 - __main__ - INFO - 
+Strategy: offline
+2026-01-15 17:53:27,074 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 17:53:27,074 - __main__ - INFO - Strategy used: offline_only
+2026-01-15 17:53:27,075 - __main__ - INFO -   1. Track 53404 (score: 1.000, source: offline)
+2026-01-15 17:53:27,075 - __main__ - INFO -   2. Track 33311009 (score: 0.990, source: offline)
+2026-01-15 17:53:27,075 - __main__ - INFO -   3. Track 178529 (score: 0.980, source: offline)
+2026-01-15 17:53:27,075 - __main__ - INFO - 
+Strategy: hybrid
+2026-01-15 17:53:27,123 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 17:53:27,123 - __main__ - INFO - Strategy used: hybrid
+2026-01-15 17:53:27,124 - __main__ - INFO -   1. Track 53404 (score: 1.000, source: offline)
+2026-01-15 17:53:27,124 - __main__ - INFO -   2. Track 33311009 (score: 0.990, source: offline)
+2026-01-15 17:53:27,124 - __main__ - INFO -   3. Track 178529 (score: 0.980, source: offline)
+2026-01-15 17:53:27,124 - __main__ - INFO - ✓ User without recommendations: PASSED
+2026-01-15 17:53:28,125 - __main__ - INFO - 
+============================================================
+2026-01-15 17:53:28,125 - __main__ - INFO - RUNNING: User with offline only
+2026-01-15 17:53:28,125 - __main__ - INFO - ============================================================
+2026-01-15 17:53:28,125 - __main__ - INFO - 
+==================================================
+2026-01-15 17:53:28,125 - __main__ - INFO - TEST 2: User with offline recommendations, no online history
+2026-01-15 17:53:28,125 - __main__ - INFO - ==================================================
+2026-01-15 17:53:28,127 - __main__ - INFO - Users with offline recommendations: 2000
+2026-01-15 17:53:28,127 - __main__ - INFO - Testing with user_id: 298
+2026-01-15 17:53:28,128 - __main__ - INFO - 
+Strategy: offline
+2026-01-15 17:53:28,171 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 17:53:28,172 - __main__ - INFO - Strategy used: offline_only
+2026-01-15 17:53:28,172 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 17:53:28,172 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 17:53:28,172 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 17:53:28,172 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 17:53:28,172 - __main__ - INFO - 
+Strategy: online
+2026-01-15 17:53:28,215 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 17:53:28,215 - __main__ - INFO - Strategy used: online_fallback_to_offline
+2026-01-15 17:53:28,216 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 17:53:28,216 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 17:53:28,216 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 17:53:28,216 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 17:53:28,216 - __main__ - INFO - 
+Strategy: hybrid
+2026-01-15 17:53:28,259 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 17:53:28,259 - __main__ - INFO - Strategy used: hybrid
+2026-01-15 17:53:28,260 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 17:53:28,260 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 17:53:28,260 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 17:53:28,260 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 17:53:28,260 - __main__ - INFO - ✓ User with offline only: PASSED
+2026-01-15 17:53:29,261 - __main__ - INFO - 
+============================================================
+2026-01-15 17:53:29,261 - __main__ - INFO - RUNNING: User with online history
+2026-01-15 17:53:29,261 - __main__ - INFO - ============================================================
+2026-01-15 17:53:29,261 - __main__ - INFO - 
+==================================================
+2026-01-15 17:53:29,261 - __main__ - INFO - TEST 3: User with offline recommendations AND online history
+2026-01-15 17:53:29,261 - __main__ - INFO - ==================================================
+2026-01-15 17:53:29,261 - __main__ - INFO - Adding online history for user 298: [41491623, 21133234, 41193931]
+2026-01-15 17:53:29,307 - __main__ - INFO - History confirmed: [41491623, 21133234, 41193931]
+2026-01-15 17:53:29,307 - __main__ - INFO - 
+Strategy: online
+2026-01-15 17:53:29,351 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 17:53:29,351 - __main__ - INFO - Strategy used: online_fallback_to_offline
+2026-01-15 17:53:29,352 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 17:53:29,352 - __main__ - INFO - Top recommendations:
+2026-01-15 17:53:29,352 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 17:53:29,352 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 17:53:29,352 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 17:53:29,352 - __main__ - INFO -   4. Track 24391285 (score: 1.021, source: offline)
+2026-01-15 17:53:29,352 - __main__ - INFO -   5. Track 16549426 (score: 1.015, source: offline)
+2026-01-15 17:53:29,352 - __main__ - WARNING - No online recommendations found (might be no similar items)
+2026-01-15 17:53:29,352 - __main__ - INFO - 
+Strategy: hybrid
+2026-01-15 17:53:29,395 - __main__ - INFO - Success! Got 15 recommendations
+2026-01-15 17:53:29,396 - __main__ - INFO - Strategy used: hybrid
+2026-01-15 17:53:29,396 - __main__ - INFO - Sources: {'offline': 10, 'hybrid': 5}
+2026-01-15 17:53:29,396 - __main__ - INFO - Top recommendations:
+2026-01-15 17:53:29,396 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 17:53:29,396 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 17:53:29,396 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 17:53:29,396 - __main__ - INFO -   4. Track 24391285 (score: 1.021, source: offline)
+2026-01-15 17:53:29,396 - __main__ - INFO -   5. Track 16549426 (score: 1.015, source: offline)
+2026-01-15 17:53:29,396 - __main__ - WARNING - No online recommendations found (might be no similar items)
+2026-01-15 17:53:29,396 - __main__ - INFO - ✓ User with online history: PASSED
+2026-01-15 17:53:30,397 - __main__ - INFO - 
+============================================================
+2026-01-15 17:53:30,397 - __main__ - INFO - TEST SUMMARY
+2026-01-15 17:53:30,397 - __main__ - INFO - ============================================================
+2026-01-15 17:53:30,398 - __main__ - INFO - User without recommendations: PASS
+2026-01-15 17:53:30,398 - __main__ - INFO - User with offline only: PASS
+2026-01-15 17:53:30,398 - __main__ - INFO - User with online history: PASS
+2026-01-15 17:53:30,398 - __main__ - INFO - 
+Total: 3/3 tests passed
+2026-01-15 17:53:30,398 - __main__ - INFO - ✅ ALL TESTS PASSED!
+2026-01-15 17:53:30,398 - __main__ - INFO - 
+======================================================================
+2026-01-15 17:53:30,398 - __main__ - INFO - Testing complete!
+2026-01-15 17:53:30,398 - __main__ - INFO - Log saved to: test_service.log
+2026-01-15 17:53:30,398 - __main__ - INFO - ======================================================================
+2026-01-15 18:04:18,054 - __main__ - INFO - ======================================================================
+2026-01-15 18:04:18,054 - __main__ - INFO - RECOMMENDATION SERVICE TESTING
+2026-01-15 18:04:18,054 - __main__ - INFO - ======================================================================
+2026-01-15 18:04:18,058 - __main__ - INFO - Service is running at http://localhost:8055
+2026-01-15 18:04:18,058 - __main__ - INFO - Service info: {'service': 'RecSys Recommendation Service', 'version': '1.0.0', 'status': 'running', 'endpoints': ['/recommendations/{user_id}', '/health', '/stats']}
+2026-01-15 18:04:18,058 - __main__ - INFO - Starting service tests...
+2026-01-15 18:04:18,058 - __main__ - INFO - Testing health endpoint...
+2026-01-15 18:04:18,060 - __main__ - INFO - Health check OK: {'status': 'healthy', 'timestamp': '2026-01-15T18:04:18.059835', 'offline_users': 2000, 'similar_items': 30, 'top_popular': 100}
+2026-01-15 18:04:20,062 - __main__ - INFO - 
+============================================================
+2026-01-15 18:04:20,062 - __main__ - INFO - RUNNING: User without recommendations
+2026-01-15 18:04:20,062 - __main__ - INFO - ============================================================
+2026-01-15 18:04:20,062 - __main__ - INFO - 
+==================================================
+2026-01-15 18:04:20,063 - __main__ - INFO - TEST 1: User without personal recommendations
+2026-01-15 18:04:20,063 - __main__ - INFO - ==================================================
+2026-01-15 18:04:20,063 - __main__ - INFO - 
+Strategy: offline
+2026-01-15 18:04:20,065 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 18:04:20,065 - __main__ - INFO - Strategy used: offline_only
+2026-01-15 18:04:20,065 - __main__ - INFO -   1. Track 53404 (score: 1.000, source: offline)
+2026-01-15 18:04:20,065 - __main__ - INFO -   2. Track 33311009 (score: 0.990, source: offline)
+2026-01-15 18:04:20,065 - __main__ - INFO -   3. Track 178529 (score: 0.980, source: offline)
+2026-01-15 18:04:20,066 - __main__ - INFO - 
+Strategy: hybrid
+2026-01-15 18:04:20,111 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 18:04:20,111 - __main__ - INFO - Strategy used: hybrid
+2026-01-15 18:04:20,112 - __main__ - INFO -   1. Track 53404 (score: 1.000, source: offline)
+2026-01-15 18:04:20,112 - __main__ - INFO -   2. Track 33311009 (score: 0.990, source: offline)
+2026-01-15 18:04:20,112 - __main__ - INFO -   3. Track 178529 (score: 0.980, source: offline)
+2026-01-15 18:04:20,112 - __main__ - INFO - ✓ User without recommendations: PASSED
+2026-01-15 18:04:21,113 - __main__ - INFO - 
+============================================================
+2026-01-15 18:04:21,113 - __main__ - INFO - RUNNING: User with offline only
+2026-01-15 18:04:21,113 - __main__ - INFO - ============================================================
+2026-01-15 18:04:21,113 - __main__ - INFO - 
+==================================================
+2026-01-15 18:04:21,113 - __main__ - INFO - TEST 2: User with offline recommendations, no online history
+2026-01-15 18:04:21,113 - __main__ - INFO - ==================================================
+2026-01-15 18:04:21,116 - __main__ - INFO - Users with offline recommendations: 2000
+2026-01-15 18:04:21,116 - __main__ - INFO - Testing with user_id: 298
+2026-01-15 18:04:21,116 - __main__ - INFO - 
+Strategy: offline
+2026-01-15 18:04:21,159 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 18:04:21,160 - __main__ - INFO - Strategy used: offline_only
+2026-01-15 18:04:21,160 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 18:04:21,160 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 18:04:21,160 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 18:04:21,160 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 18:04:21,160 - __main__ - INFO - 
+Strategy: online
+2026-01-15 18:04:21,203 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 18:04:21,203 - __main__ - INFO - Strategy used: online_fallback_to_offline
+2026-01-15 18:04:21,204 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 18:04:21,204 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 18:04:21,204 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 18:04:21,204 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 18:04:21,204 - __main__ - INFO - 
+Strategy: hybrid
+2026-01-15 18:04:21,247 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 18:04:21,248 - __main__ - INFO - Strategy used: hybrid
+2026-01-15 18:04:21,248 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 18:04:21,248 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 18:04:21,248 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 18:04:21,248 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 18:04:21,248 - __main__ - INFO - ✓ User with offline only: PASSED
+2026-01-15 18:04:22,249 - __main__ - INFO - 
+============================================================
+2026-01-15 18:04:22,249 - __main__ - INFO - RUNNING: User with online history
+2026-01-15 18:04:22,249 - __main__ - INFO - ============================================================
+2026-01-15 18:04:22,250 - __main__ - INFO - 
+==================================================
+2026-01-15 18:04:22,250 - __main__ - INFO - TEST 3: User with offline recommendations AND online history
+2026-01-15 18:04:22,250 - __main__ - INFO - ==================================================
+2026-01-15 18:04:22,250 - __main__ - INFO - Adding online history for user 298: [41491623, 21133234, 41193931]
+2026-01-15 18:04:22,295 - __main__ - INFO - History confirmed: [41491623, 21133234, 41193931]
+2026-01-15 18:04:22,295 - __main__ - INFO - 
+Strategy: online
+2026-01-15 18:04:22,340 - __main__ - INFO - Success! Got 10 recommendations
+2026-01-15 18:04:22,340 - __main__ - INFO - Strategy used: online_fallback_to_offline
+2026-01-15 18:04:22,340 - __main__ - INFO - Sources: {'offline': 10}
+2026-01-15 18:04:22,340 - __main__ - INFO - Top recommendations:
+2026-01-15 18:04:22,340 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 18:04:22,340 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 18:04:22,340 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 18:04:22,340 - __main__ - INFO -   4. Track 24391285 (score: 1.021, source: offline)
+2026-01-15 18:04:22,340 - __main__ - INFO -   5. Track 16549426 (score: 1.015, source: offline)
+2026-01-15 18:04:22,340 - __main__ - WARNING - No online recommendations found (might be no similar items)
+2026-01-15 18:04:22,340 - __main__ - INFO - 
+Strategy: hybrid
+2026-01-15 18:04:22,383 - __main__ - INFO - Success! Got 15 recommendations
+2026-01-15 18:04:22,384 - __main__ - INFO - Strategy used: hybrid
+2026-01-15 18:04:22,384 - __main__ - INFO - Sources: {'offline': 10, 'hybrid': 5}
+2026-01-15 18:04:22,384 - __main__ - INFO - Top recommendations:
+2026-01-15 18:04:22,384 - __main__ - INFO -   1. Track 41491623 (score: 1.259, source: offline)
+2026-01-15 18:04:22,384 - __main__ - INFO -   2. Track 21133234 (score: 1.061, source: offline)
+2026-01-15 18:04:22,384 - __main__ - INFO -   3. Track 41193931 (score: 1.049, source: offline)
+2026-01-15 18:04:22,384 - __main__ - INFO -   4. Track 24391285 (score: 1.021, source: offline)
+2026-01-15 18:04:22,384 - __main__ - INFO -   5. Track 16549426 (score: 1.015, source: offline)
+2026-01-15 18:04:22,384 - __main__ - WARNING - No online recommendations found (might be no similar items)
+2026-01-15 18:04:22,384 - __main__ - INFO - ✓ User with online history: PASSED
+2026-01-15 18:04:23,385 - __main__ - INFO - 
+============================================================
+2026-01-15 18:04:23,385 - __main__ - INFO - TEST SUMMARY
+2026-01-15 18:04:23,385 - __main__ - INFO - ============================================================
+2026-01-15 18:04:23,385 - __main__ - INFO - User without recommendations: PASS
+2026-01-15 18:04:23,385 - __main__ - INFO - User with offline only: PASS
+2026-01-15 18:04:23,385 - __main__ - INFO - User with online history: PASS
+2026-01-15 18:04:23,385 - __main__ - INFO - 
+Total: 3/3 tests passed
+2026-01-15 18:04:23,385 - __main__ - INFO - ✅ ALL TESTS PASSED!
+2026-01-15 18:04:23,385 - __main__ - INFO - 
+======================================================================
+2026-01-15 18:04:23,385 - __main__ - INFO - Testing complete!
+2026-01-15 18:04:23,385 - __main__ - INFO - Log saved to: test_service.log
+2026-01-15 18:04:23,385 - __main__ - INFO - ======================================================================
