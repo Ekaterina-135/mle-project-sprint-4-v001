@@ -17,17 +17,19 @@ import boto3
 from botocore.exceptions import ClientError
 import os
 
+# Импорт конфигурации
+from config import (
+    S3_BUCKET, S3_PREFIX, LOCAL_DATA_DIR,
+    TOP_POPULAR_PATH, PERSONAL_RECS_PATH, SIMILAR_ITEMS_PATH,
+    DEFAULT_HOST, DEFAULT_PORT
+)
+
 # Настройка логирования
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-# Конфигурация
-S3_BUCKET = "s3-student-mle-20250805-dfa620000d-freetrack"
-S3_PREFIX = "recsys/"
-LOCAL_DATA_DIR = "recsys"
 
 # Инициализация приложения
 app = FastAPI(
@@ -105,7 +107,7 @@ class RecommendationService:
         
         try:
             # Локальная загрузка
-            df = pd.read_parquet(f"{LOCAL_DATA_DIR}/recommendations/top_popular.parquet")
+            df = pd.read_parquet(TOP_POPULAR_PATH)
             
             top_popular = df['track_id'].head(100).tolist()
             logger.info(f"Loaded {len(top_popular)} top popular tracks")
@@ -120,7 +122,7 @@ class RecommendationService:
         global offline_recommendations
         
         try:
-            df = pd.read_parquet(f"{LOCAL_DATA_DIR}/recommendations/personal_als.parquet")
+            df = pd.read_parquet(PERSONAL_RECS_PATH)
             
             # Группируем по пользователям
             for user_id, group in df.groupby('user_id'):
@@ -136,11 +138,11 @@ class RecommendationService:
             logger.error(f"Error loading personal recommendations: {e}")
     
     def load_similar_items(self):
-        """Загрузка похожих треков (i2i)"""
+        """Загрузка похожих треки (i2i)"""
         global similar_items
         
         try:
-            df = pd.read_parquet(f"{LOCAL_DATA_DIR}/recommendations/similar_jaccard.parquet")
+            df = pd.read_parquet(SIMILAR_ITEMS_PATH)
             
             # Создаем словарь похожих треков
             for _, row in df.iterrows():
@@ -393,4 +395,4 @@ async def get_recommendations(
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=DEFAULT_HOST, port=DEFAULT_PORT)
